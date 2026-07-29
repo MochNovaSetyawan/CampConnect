@@ -1,0 +1,69 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WWWUSER: ${WWWUSER:-1000}
+        WWWGROUP: ${WWWGROUP:-1000}
+    container_name: pemweb_seminar_app
+    restart: unless-stopped
+    ports:
+      - "8091:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APACHE_DOCUMENT_ROOT: /var/www/html/public
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - seminar
+
+  db:
+    image: mysql:8.4
+    container_name: pemweb_seminar_db
+    restart: unless-stopped
+    ports:
+      - "33072:3306"
+    environment:
+      MYSQL_DATABASE: db_seminar
+      MYSQL_USER: pemweb
+      MYSQL_PASSWORD: pemweb123
+      MYSQL_ROOT_PASSWORD: root123
+    volumes:
+      - seminar_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - seminar
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    container_name: pemweb_seminar_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8092:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: pemweb
+      PMA_PASSWORD: pemweb123
+      UPLOAD_LIMIT: 64M
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - seminar
+
+volumes:
+  seminar_db:
+    name: seminar_db
+
+networks:
+  seminar:
+    name: seminar_network
+    driver: bridge

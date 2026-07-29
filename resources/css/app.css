@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #10231f;
+    --color-paper: #f5f7f3;
+    --color-mint: #d9f4e8;
+    --color-teal-deep: #0c625b;
+    --color-teal-bright: #14b8a6;
+    --color-coral: #f97362;
+    --color-sun: #f4c95d;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background: #99f6e4;
+        color: #134e4a;
+    }
+}
+
+@layer components {
+    .site-container {
+        width: min(1180px, calc(100% - 2rem));
+        margin-inline: auto;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--color-mint) 72%, white);
+        padding: 0.5rem 0.85rem;
+        color: var(--color-teal-deep);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .field-label {
+        display: block;
+        margin-bottom: 0.45rem;
+        color: #29443e;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .form-field {
+        width: 100%;
+        border: 1px solid #d9e3df;
+        border-radius: 0.9rem;
+        background: #fff;
+        padding: 0.85rem 1rem;
+        color: #10231f;
+        outline: none;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .form-field:focus {
+        border-color: #14b8a6;
+        box-shadow: 0 0 0 4px rgb(20 184 166 / 0.12);
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        border-radius: 999px;
+        background: var(--color-teal-deep);
+        padding: 0.85rem 1.25rem;
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 14px 30px -16px rgb(12 98 91 / 0.72);
+        transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+
+    .btn-primary:hover {
+        background: #084e49;
+        transform: translateY(-1px);
+        box-shadow: 0 18px 34px -16px rgb(12 98 91 / 0.86);
+    }
+
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        border: 1px solid #cddbd6;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.75);
+        padding: 0.82rem 1.2rem;
+        color: #29443e;
+        font-weight: 700;
+        transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .btn-secondary:hover {
+        border-color: #5eead4;
+        background: white;
+    }
+
+    .soft-card {
+        border: 1px solid rgb(15 118 110 / 0.09);
+        border-radius: 1.5rem;
+        background: rgb(255 255 255 / 0.88);
+        box-shadow: 0 22px 65px -42px rgb(15 35 31 / 0.38);
+    }
+}
+
+@keyframes float-card {
+    0%, 100% {
+        transform: translateY(0) rotate(1.5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(0.5deg);
+    }
+}
+
+.floating-card {
+    animation: float-card 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .floating-card {
+        animation: none;
+    }
+}

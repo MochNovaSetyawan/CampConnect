@@ -1,0 +1,64 @@
+# Environment and local secrets
+/.env
+/.env.*
+!/.env.example
+/auth.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# PHP, Laravel, and testing
+/vendor/
+/database/*.sqlite*
+/storage/pail/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.phpactor.json
+/_ide_helper.php
+/coverage/
+
+# JavaScript and Vite
+/node_modules/
+/public/build/
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Generated local artifacts
+/tmp/
+/output/
+
+# Local Docker overrides
+/docker-compose.local.yml
+/compose.local.yml
+
+# Editors and development tools
+/.codex/
+/.cursor/
+/.fleet/
+/.history/
+/.idea/
+/.nova/
+/.vscode/
+/.zed/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+
+# Logs
+*.log
+
+# Legacy local development
+Homestead.json
+Homestead.yaml
